@@ -48,7 +48,7 @@ async function mapInBatches<T, R>(items: T[], batchSize: number, send: (item: T)
 
 async function sendNative(token: string, credentials: { projectId: string; token: string }, message: Record<string, unknown>, app: string) {
   const image = imageUrl(message.image_path as string | null);
-  const ttlSeconds = communicationTtl(String(message.ends_at));
+  const ttlSeconds = Math.min(message.demand_zone_id ? 300 : 86400, communicationTtl(String(message.ends_at)));
   const notification = { title: message.title, body: message.body, ...(image ? { image } : {}) };
   const response = await fetch(`https://fcm.googleapis.com/v1/projects/${encodeURIComponent(credentials.projectId)}/messages:send`, {
     method: "POST", signal: AbortSignal.timeout(10000),
@@ -120,10 +120,18 @@ Deno.serve(async (request) => {
   }
   const messageId = String(body.message_id || "");
   if (!/^[0-9a-f-]{36}$/i.test(messageId)) return json({ error: "Mensaje inválido" }, { status: 400 });
-  const { data: message, error: messageError } = await admin.from("communication_messages").select("id,audience,recipient_id,category,title,body,image_path,send_push,ends_at,is_system").eq("id", messageId).maybeSingle();
+  const { data: message, error: messageError } = await admin.from("communication_messages").select("id,audience,recipient_id,category,title,body,image_path,send_push,ends_at,is_system,demand_zone_id,demand_period_started_at").eq("id", messageId).maybeSingle();
   if (messageError) return json({ error: "No se pudo consultar el aviso" }, { status: 500 });
   if (!message || !message.send_push) return json({ error: "Trabajo no encontrado" }, { status: 404 });
   if (Date.parse(message.ends_at) <= Date.now()) return json({ error: "El mensaje ya no está vigente" }, { status: 409 });
+  if (message.demand_zone_id || (message.is_system && message.title === "Demanda normalizada")) {
+    const validity = await admin.rpc("yavoi_demand_message_valid", {target_message_id:messageId});
+    if (validity.error) return json({error:"No se pudo verificar la vigencia de demanda"},{status:500});
+    if (validity.data !== true) {
+      await admin.from("communication_push_jobs").update({state:"complete",last_error:"Periodo de demanda terminado; aviso omitido",claim_token:null,claim_expires_at:null,updated_at:new Date().toISOString()}).eq("message_id",messageId);
+      return json({ok:true,more:false,skipped:"demand_ended",delivered:0,failed:0});
+    }
+  }
   const { data: claim, error: claimError } = await admin.rpc("claim_yavoi_communications_push_job", { target_message_id: messageId });
   if (claimError) return json({ error: "No se pudo reservar el envío push" }, { status: 500 });
   if (!claim?.claimed) {
@@ -170,7 +178,7 @@ Deno.serve(async (request) => {
       try {
         const copy=personalizeCommunication(message,recipients.find(p=>p.id===subscription.profile_id));
         const payload=JSON.stringify({title:copy.title,body:copy.body,image:imageUrl(message.image_path),target:'inbox',tag:`yavoi-communication-${message.id}`,actions:[{action:'open',title:'Ver mensaje'}]});
-        await webpush.sendNotification({ endpoint: subscription.endpoint, keys: { p256dh: subscription.p256dh, auth: subscription.auth } }, payload, { TTL: communicationTtl(message.ends_at), urgency: "high", timeout: 10000 });
+        await webpush.sendNotification({ endpoint: subscription.endpoint, keys: { p256dh: subscription.p256dh, auth: subscription.auth } }, payload, { TTL: Math.min(message.demand_zone_id ? 300 : 86400, communicationTtl(message.ends_at)), urgency: "high", timeout: 10000 });
         return true;
       } catch (error) {
         if ([404, 410].includes(Number((error as { statusCode?: number }).statusCode))) await admin.from("device_push_subscriptions").delete().eq("id", subscription.id);

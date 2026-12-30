@@ -6085,6 +6085,9 @@ window.addEventListener("offline", () => {
 });
 document.addEventListener("visibilitychange", () => {
   if (!document.hidden) {
+    if (S.profile?.role === "passenger") {
+      rpc("demand_entry").then(() => refreshUnreadInbox()).catch(() => {});
+    }
     startDriverTracking();
     sendDriverPosition().catch(() => {});
     syncDriverOffers().catch(() => {});

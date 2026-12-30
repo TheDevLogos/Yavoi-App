@@ -19,7 +19,7 @@ test('news requires explicit opt in and demand respects its own preference',()=>
 test('demand copy preserves real multiplier without promising net income',()=>{
  const r=personalizeCommunication({is_system:true,category:'service',title:'Demanda alta en Yavoi!',body:'Los nuevos viajes pueden mostrar 1.25× antes de aceptarlos.'},{full_name:'Alonso Villalobos',role:'driver'});
  assert.ok(r.title.startsWith('Alonso, ¡es momento'));
- assert.match(r.body,/1\.25×/);assert.match(r.body,/ingresos dependen/);
+ assert.match(r.body,/1\.25×/);assert.equal(r.body,'Los nuevos viajes pueden mostrar 1.25× antes de aceptarlos.');
 });
 test('legacy Android reminders cannot show four-hour tips',()=>{
  for(const [role,pkg] of [['driver','conductor'],['passenger','pasajero']]) {

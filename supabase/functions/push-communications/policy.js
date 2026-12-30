@@ -1,4 +1,5 @@
 export function communicationAllowed(message, preference, recipientRole) {
+  if (message.demand_zone_id && preference?.demand_enabled === false) return false;
   if (message.is_system === true) return !(message.category === 'service' && preference?.demand_enabled === false);
   if (['service', 'safety', 'payment'].includes(message.category)) return true;
   return preference?.marketing_enabled === true;
@@ -29,13 +30,10 @@ export function personalizeCommunication(message,person){
  const name=notificationFirstName(person?.full_name)|| (person?.role==='driver'?'Conductor':'Viajero');
  let title=String(message.title||''),body=String(message.body||'');
  if(message.is_system&&message.category==='service'){
-  if(/^Demanda alta/i.test(title)){
-    title='{nombre}, ¡es momento de conectarte! 📈';
-    const factor=body.match(/(\d+(?:\.\d+)?)×/);
-    body='Hay alta demanda en una zona de servicio'+(factor?' y tarifa dinámica de '+factor[1]+'×':'')+'. Conéctate para recibir ofertas: pueden tener una tarifa mayor. Revisa tu ganancia antes de aceptar; los ingresos dependen de cada viaje.';
-  }
-  else if(/^Demanda normalizada/i.test(title))title='{nombre}, la demanda volvió a su nivel habitual';
+  if(/^Demanda alta/i.test(title)) title='{nombre}, ¡es momento de conectarte! 📈';
+  else if(/^Demanda normalizada/i.test(title)) title='{nombre}, terminó la tarifa por alta demanda';
  }
+
  const tag=/\{\{\s*nombre\s*\}\}|\{nombre\}/gi;
  const hasName=tag.test(title);tag.lastIndex=0;
  title=title.replace(tag,name);body=body.replace(tag,name);
