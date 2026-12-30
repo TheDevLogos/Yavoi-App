@@ -1,3 +1,4 @@
+import { communicationAllowed, communicationTtl, personalizeCommunication } from "./policy.js";
 import webpush from "npm:web-push@3.6.7";
 import { createClient } from "npm:@supabase/supabase-js@2.116.0";
 
@@ -26,9 +27,9 @@ async function firebaseAccessToken() {
   const bytes = Uint8Array.from(atob(pem), (c) => c.charCodeAt(0));
   const key = await crypto.subtle.importKey("pkcs8", bytes, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["sign"]);
   const signature = b64url(new Uint8Array(await crypto.subtle.sign("RSASSA-PKCS1-v1_5", key, new TextEncoder().encode(unsigned))));
-  const response = await fetch("https://oauth2.googleapis.com/token", { method: "POST", headers: { "content-type": "application/x-www-form-urlencoded" }, body: new URLSearchParams({ grant_type: "urn:ietf:params:oauth:grant-type:jwt-bearer", assertion: `${unsigned}.${signature}` }) });
+  const response = await fetch("https://oauth2.googleapis.com/token", { signal: AbortSignal.timeout(10000), method: "POST", headers: { "content-type": "application/x-www-form-urlencoded" }, body: new URLSearchParams({ grant_type: "urn:ietf:params:oauth:grant-type:jwt-bearer", assertion: `${unsigned}.${signature}` }) });
   const result = await response.json();
-  if (!response.ok || !result.access_token) throw Error("Firebase rechazó la credencial.");
+  if (!response.ok || !result.access_token) throw Error(`FCM_AUTH_${String(result.error || response.status)}`);
   return { projectId: String(account.project_id), token: String(result.access_token) };
 }
 
@@ -47,24 +48,27 @@ async function mapInBatches<T, R>(items: T[], batchSize: number, send: (item: T)
 
 async function sendNative(token: string, credentials: { projectId: string; token: string }, message: Record<string, unknown>, app: string) {
   const image = imageUrl(message.image_path as string | null);
-  const ttlSeconds = Math.max(1, Math.min(86400, Math.floor((Date.parse(String(message.ends_at)) - Date.now()) / 1000)));
+  const ttlSeconds = communicationTtl(String(message.ends_at));
   const notification = { title: message.title, body: message.body, ...(image ? { image } : {}) };
   const response = await fetch(`https://fcm.googleapis.com/v1/projects/${encodeURIComponent(credentials.projectId)}/messages:send`, {
-    method: "POST",
+    method: "POST", signal: AbortSignal.timeout(10000),
     headers: { authorization: `Bearer ${credentials.token}`, "content-type": "application/json" },
-    body: JSON.stringify({ message: {
+    body: JSON.stringify({ ...(message.validate_only ? { validate_only: true } : {}), message: {
       token, notification,
       data: { target: "inbox", message_id: String(message.id), app },
-      android: { priority: "NORMAL", ttl: `${ttlSeconds}s`, notification: { channel_id: "yavoi_updates", tag: `yavoi-communication-${message.id}`, ...(image ? { image } : {}) } },
+      android: { priority: "HIGH", ttl: `${ttlSeconds}s`, notification: { channel_id: ["safety", "service", "payment"].includes(String(message.category)) ? "yavoi_safety" : "yavoi_updates", tag: `yavoi-communication-${message.id}`, ...(image ? { image } : {}) } },
       apns: { headers: { "apns-expiration": String(Math.floor(Date.now() / 1000) + ttlSeconds) }, payload: { aps: { "mutable-content": 1, sound: "default" } }, ...(image ? { fcm_options: { image } } : {}) },
     } }),
   });
-  return response.ok;
+  if (response.ok) return { ok: true, expired: false, error: "" };
+  const failure = await response.json().catch(() => ({}));
+  const code = failure.error?.details?.find((detail: { errorCode?: string }) => detail.errorCode)?.errorCode || failure.error?.status || String(response.status);
+  return { ok: false, expired: code === "UNREGISTERED", error: String(code) };
 }
 
 Deno.serve(async (request) => {
   const origin = request.headers.get("origin") || "";
-  const allowedOrigins = new Set(["https://yavoi-app.vercel.app", "https://localhost", "http://localhost"]);
+  const allowedOrigins = new Set(["https://yavoi-pasajero.vercel.app", "https://yavoi-app.vercel.app", "https://localhost", "http://localhost"]);
   const corsHeaders = allowedOrigins.has(origin) ? {
     "Access-Control-Allow-Origin": origin,
     "Access-Control-Allow-Headers": "authorization, apikey, x-client-info, content-type, x-yavoi-communications-worker",
@@ -91,9 +95,24 @@ Deno.serve(async (request) => {
     if (claims.aal !== "aal2" || operator?.role !== "admin" || operator.suspended) return json({ error: "Operaciones requiere verificación en dos pasos" }, { status: 403 });
   }
   const body = await request.json().catch(() => ({}));
+  if (body.action === "validate_fcm") {
+    try {
+      const credentials = await firebaseAccessToken();
+      if (credentials.projectId !== "yavoi-4a7af") return json({error:"Proyecto Firebase incorrecto"},{status:409});
+      const {data: devices,error} = await admin.from("native_push_tokens").select("token,app_id").in("app_id",["mx.yavoi.conductor","mx.yavoi.pasajero"]);
+      if(error) return json({error:"No se pudieron consultar dispositivos"},{status:500});
+      const results = await mapInBatches(devices || [], 10, async d => {
+        try {
+          const r=await sendNative(d.token,credentials,{id:"validation-only",title:"Verificación Yavoi!",body:"Validación técnica sin entrega.",category:"news",ends_at:new Date(Date.now()+3600000).toISOString(),validate_only:true},d.app_id);
+          return {app:d.app_id,ok:r.ok,error:r.error};
+        } catch {return {app:d.app_id,ok:false,error:"NETWORK_ERROR"};}
+      });
+      return json({project_id:credentials.projectId,validate_only:true,sent:0,results});
+    } catch {return json({error:"FCM_VALIDATION_AUTH_FAILED"},{status:502});}
+  }
   const messageId = String(body.message_id || "");
   if (!/^[0-9a-f-]{36}$/i.test(messageId)) return json({ error: "Mensaje inválido" }, { status: 400 });
-  const { data: message, error: messageError } = await admin.from("communication_messages").select("id,audience,recipient_id,category,title,body,image_path,send_push,ends_at").eq("id", messageId).maybeSingle();
+  const { data: message, error: messageError } = await admin.from("communication_messages").select("id,audience,recipient_id,category,title,body,image_path,send_push,ends_at,is_system").eq("id", messageId).maybeSingle();
   if (messageError) return json({ error: "No se pudo consultar el aviso" }, { status: 500 });
   if (!message || !message.send_push) return json({ error: "Trabajo no encontrado" }, { status: 404 });
   if (Date.parse(message.ends_at) <= Date.now()) return json({ error: "El mensaje ya no está vigente" }, { status: 409 });
@@ -110,7 +129,7 @@ Deno.serve(async (request) => {
     delivered_count: Number(claim.delivered_count || 0),
     failed_count: Number(claim.failed_count || 0),
   };
-  let query = admin.from("profiles").select("id,role").eq("suspended", false).in("role", ["passenger", "driver"]).order("id", { ascending: true }).limit(50);
+  let query = admin.from("profiles").select("id,role,full_name").eq("suspended", false).in("role", ["passenger", "driver"]).order("id", { ascending: true }).limit(50);
   if (message.recipient_id) query = query.eq("id", message.recipient_id);
   else if (message.audience !== "all") query = query.eq("role", message.audience);
   if (job.last_profile_id) query = query.gt("id", job.last_profile_id);
@@ -125,25 +144,25 @@ Deno.serve(async (request) => {
   }
   const ids = recipients.map((item) => item.id);
   const [prefsResult, webResult, nativeResult] = await Promise.all([
-    admin.from("communication_push_preferences").select("profile_id,marketing_enabled").in("profile_id", ids),
+    admin.from("communication_push_preferences").select("profile_id,marketing_enabled,demand_enabled").in("profile_id", ids),
     admin.from("device_push_subscriptions").select("id,profile_id,endpoint,p256dh,auth").in("profile_id", ids),
     admin.from("native_push_tokens").select("id,profile_id,token,app_id").in("profile_id", ids),
   ]);
   if (prefsResult.error || webResult.error || nativeResult.error) return json({ error: "No se pudieron consultar los dispositivos" }, { status: 500 });
-  const optedIn = new Set((prefsResult.data || []).filter((row) => row.marketing_enabled).map((row) => row.profile_id));
-  // Manual campaigns require explicit consent regardless of their label.
-  // Transactional trip and safety pushes use their existing dedicated flow.
-  const allowed = new Set(ids.filter((id) => optedIn.has(id)));
+  const preferences = new Map((prefsResult.data || []).map(row => [row.profile_id, row]));
+  const allowed = new Set(recipients.filter(person => communicationAllowed(message, preferences.get(person.id), person.role)).map(person => person.id));
   const web = (webResult.data || []).filter((row) => allowed.has(row.profile_id));
   const native = (nativeResult.data || []).filter((row) => allowed.has(row.profile_id) && (row.app_id === "universal" || row.app_id === (recipients.find((person) => person.id === row.profile_id)?.role === "driver" ? "mx.yavoi.conductor" : "mx.yavoi.pasajero")));
   let delivered = 0;
   let failed = 0;
+  const failures: string[] = [];
   if (web.length && vapidPublic && vapidPrivate) {
     webpush.setVapidDetails("mailto:soporte@yavoi.app", vapidPublic, vapidPrivate);
-    const payload = JSON.stringify({ title: message.title, body: message.body, image: imageUrl(message.image_path), target: "inbox", tag: `yavoi-communication-${message.id}`, actions: [{ action: "open", title: "Ver mensaje" }] });
     const results = await mapInBatches(web, 20, async (subscription) => {
       try {
-        await webpush.sendNotification({ endpoint: subscription.endpoint, keys: { p256dh: subscription.p256dh, auth: subscription.auth } }, payload, { TTL: 86400 });
+        const copy=personalizeCommunication(message,recipients.find(p=>p.id===subscription.profile_id));
+        const payload=JSON.stringify({title:copy.title,body:copy.body,image:imageUrl(message.image_path),target:'inbox',tag:`yavoi-communication-${message.id}`,actions:[{action:'open',title:'Ver mensaje'}]});
+        await webpush.sendNotification({ endpoint: subscription.endpoint, keys: { p256dh: subscription.p256dh, auth: subscription.auth } }, payload, { TTL: communicationTtl(message.ends_at), urgency: "high", timeout: 10000 });
         return true;
       } catch (error) {
         if ([404, 410].includes(Number((error as { statusCode?: number }).statusCode))) await admin.from("device_push_subscriptions").delete().eq("id", subscription.id);
@@ -156,11 +175,18 @@ Deno.serve(async (request) => {
   if (native.length && firebaseServiceAccountJson) {
     try {
       const credentials = await firebaseAccessToken();
-      const results = await mapInBatches(native, 20, (device) => sendNative(device.token, credentials, message, device.app_id));
+      const results = await mapInBatches(native, 20, async device => {
+        try {
+          const result = await sendNative(device.token, credentials, personalizeCommunication(message,recipients.find(p=>p.id===device.profile_id)), device.app_id);
+          if (result.expired) await admin.from("native_push_tokens").delete().eq("id", device.id);
+          if (!result.ok) failures.push(result.error);
+          return result.ok;
+        } catch { failures.push("FCM_NETWORK_ERROR"); return false; }
+      });
       delivered += results.filter(Boolean).length;
       failed += results.filter((ok) => !ok).length;
-    } catch { failed += native.length; }
-  } else failed += native.length;
+    } catch (error) { failed += native.length; failures.push(error instanceof Error && /^FCM_AUTH_|^Firebase no está/.test(error.message) ? error.message : "FCM_CREDENTIAL_ERROR"); }
+  } else if (native.length) { failed += native.length; failures.push("FIREBASE_NOT_CONFIGURED"); }
   const lastId = recipients.at(-1)?.id || job.last_profile_id;
   const more = recipients.length === 50 && !message.recipient_id;
   const { data: updated, error: updateError } = await admin.from("communication_push_jobs").update({
@@ -168,7 +194,8 @@ Deno.serve(async (request) => {
     state: more ? "sending" : "complete",
     delivered_count: job.delivered_count + delivered,
     failed_count: job.failed_count + failed,
-    last_error: failed ? `${failed} dispositivos sin entrega en este lote` : null,
+    last_error: failed ? `${failed} dispositivos sin entrega${failures.length ? `: ${[...new Set(failures)].join(", ")}` : " en este lote"}`
+      : !delivered && !job.delivered_count && !more ? "Sin dispositivos habilitados: revisar permiso, registro y preferencias de la audiencia." : null,
     claim_token: null,
     claim_expires_at: null,
     updated_at: new Date().toISOString(),

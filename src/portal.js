@@ -409,35 +409,11 @@ function scheduleYavoiReminders() {
     S.lastCommissionNoticeId = settlementNotice.id;
     setTimeout(() => serviceNotification(settlementNotice.title, settlementNotice.body, { tag: `yavoi-weekly-commission-${settlementNotice.id}`, target: "profile" }), 650);
   }
-  const messages = S.profile?.role === "driver"
-    ? [
-      "Revisa tus herramientas y mantén tus alertas activas.",
-      "Confirma el importe antes de iniciar cada viaje.",
-      "La seguridad y la transparencia acompañan cada recorrido.",
-      "Consulta tus recompensas y beneficios disponibles.",
-      "Mantén actualizada tu ubicación para recibir solicitudes compatibles.",
-      "Revisa tu resumen semanal y el detalle transparente de cada viaje.",
-      "Usa la navegación Yavoi! para recibir alertas sin salir de la ruta.",
-      "Al llegar, avisa al pasajero y espera su confirmación antes de iniciar.",
-      "Las políticas de seguridad están disponibles desde tu perfil.",
-      "Tus promociones y reconocimientos aparecen en Recompensas.",
-    ]
-    : [
-      "Revisa las novedades y herramientas de Yavoi!.",
-      "Confirma el precio antes de solicitar.",
-      "Consulta el detalle de cada viaje para mayor transparencia.",
-      "Comparte tu viaje y usa las herramientas de seguridad cuando lo necesites.",
-      "Tus puntos y promociones están disponibles en Recompensas.",
-      "Guarda tus destinos frecuentes para pedir tu viaje más rápido.",
-      "Revisa la unidad y al conductor antes de iniciar el viaje.",
-      "La tarifa final muestra claramente cada ajuste aceptado.",
-      "Activa las alertas para conocer novedades y el estado de tu viaje.",
-      "Consulta las políticas de seguridad desde tu perfil cuando lo necesites.",
-    ];
-  if (isNativeApp()) { YavoiReminder.schedule().catch(() => {}); return; }
+  // Informational notifications are sent centrally at 09:00 and 17:00 Chihuahua.
+  // Cancel the legacy four-hour native alarm when an existing installation opens.
   clearInterval(S.reminderTimer);
-  let index = 0;
-  S.reminderTimer = setInterval(() => { serviceNotification("Novedades de Yavoi!", messages[index++ % messages.length], { tag: "yavoi-four-hour-tip" }); }, 4 * 60 * 60 * 1000);
+  S.reminderTimer = null;
+  if (isNativeApp()) YavoiReminder.cancel().catch(() => {});
 }
 function base64UrlBytes(value) {
   const padded = String(value || "").replace(/-/g, "+").replace(/_/g, "/").padEnd(Math.ceil(String(value || "").length / 4) * 4, "=");
