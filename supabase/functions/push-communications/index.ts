@@ -99,12 +99,20 @@ Deno.serve(async (request) => {
     try {
       const credentials = await firebaseAccessToken();
       if (credentials.projectId !== "yavoi-4a7af") return json({error:"Proyecto Firebase incorrecto"},{status:409});
-      const {data: devices,error} = await admin.from("native_push_tokens").select("token,app_id").in("app_id",["mx.yavoi.conductor","mx.yavoi.pasajero"]);
+      const {data: devices,error} = await admin.from("native_push_tokens").select("id,token,app_id").in("app_id",["mx.yavoi.conductor","mx.yavoi.pasajero"]);
       if(error) return json({error:"No se pudieron consultar dispositivos"},{status:500});
       const results = await mapInBatches(devices || [], 10, async d => {
         try {
           const r=await sendNative(d.token,credentials,{id:"validation-only",title:"Verificación Yavoi!",body:"Validación técnica sin entrega.",category:"news",ends_at:new Date(Date.now()+3600000).toISOString(),validate_only:true},d.app_id);
-          return {app:d.app_id,ok:r.ok,error:r.error};
+          let removed = false;
+          let cleanupError = false;
+          if (body.prune_unregistered === true && r.error === "UNREGISTERED") {
+            // Delete only the exact token FCM just rejected, preserving concurrent re-registration.
+            const cleanup = await admin.from("native_push_tokens").delete().eq("id",d.id).eq("token",d.token).select("id");
+            removed = !cleanup.error && Boolean(cleanup.data?.length);
+            cleanupError = Boolean(cleanup.error);
+          }
+          return {app:d.app_id,ok:r.ok,error:r.error,removed,cleanup_error:cleanupError};
         } catch {return {app:d.app_id,ok:false,error:"NETWORK_ERROR"};}
       });
       return json({project_id:credentials.projectId,validate_only:true,sent:0,results});

@@ -9,7 +9,7 @@ Revisión: 30 de diciembre de 2026. Zona horaria: America/Chihuahua.
 - Programación activa: 09:00 y 17:00 Chihuahua (15:00 y 23:00 UTC), dos avisos por perfil al día. Rotación de los 25 textos; cada franja publica un mensaje por audiencia en la cola existente.
 - El comando usa bloqueo de transacción y comprobación de mensajes del mismo horario para evitar repetir una franja. Los avisos vencen a las cuatro horas.
 - Se conserva la preferencia marketing_enabled: no se habilitaron novedades a quien no las aceptó. Al revisar había 9 pasajeros y 2 conductores con novedades activadas.
-- Edge Function push-communications desplegada, versión 33: copia de demanda más clara y validación FCM sin entrega disponible para uso autorizado.
+- Edge Function push-communications desplegada, versión 34: copia de demanda más clara y validación FCM sin entrega disponible para uso autorizado.
 - Los mensajes informativos abren la Bandeja de Entrada.
 
 ## Alta demanda
@@ -28,8 +28,11 @@ Revisión: 30 de diciembre de 2026. Zona horaria: America/Chihuahua.
 - Consulta SQL de rotación para 25 días: 50 franjas por audiencia, 25 por la mañana y 25 por la tarde, recorriendo los 25 textos.
 - PostgreSQL EXPLAIN aceptó el comando de publicación y encolado.
 - Cuatro pruebas automatizadas superadas: catálogo, preferencias, multiplicador en mensaje y eliminación de avisos locales.
-- Firebase: ambas apps usan el envío HTTP v1 de FCM desde Supabase. Se encontraron 17 registros Android de pasajero y 12 de conductor, que no equivalen a dispositivos actualmente válidos ni a usuarios únicos. Históricamente existen entregas y errores UNREGISTERED.
-- La revisión automática bloqueó la prueba validate_only con los identificadores de dispositivos y la credencial interna. No se ha confirmado la entrega actual ni se han enviado pruebas a usuarios.
+- Firebase: prueba HTTP v1 validate_only autorizada y completada con HTTP 200 en el proyecto yavoi-4a7af. De 29 registros se aceptaron 16: 12 de Pasajero y 4 de Drive. Se depuraron los 13 registros UNREGISTERED (5 de Pasajero y 8 de Drive), sin errores de limpieza. Permanecen los 16 registros aceptados; no equivalen a usuarios únicos.
+- La validación y depuración concluyeron después de la autorización específica del usuario. Ambas respuestas indicaron validate_only=true y sent=0. La credencial fue aceptada por Firebase, pero no se probó la entrega ni la visualización en un teléfono.
+- Ruteo verificado: cero registros asociados a un rol incompatible. Los registros vigentes pertenecen a 11 perfiles de Pasajero y 2 de Drive. Según sus preferencias actuales, son elegibles para novedades 2 registros de Pasajero y 4 de Drive; no se forzó la activación a otros usuarios.
+- El cron informativo continúa activo (09:00 y 17:00 Chihuahua), igual que los procesos de demanda y entrega. Aún no había una ejecución de la nueva franja para comprobar entrega programada real.
+- La nueva opción de mantenimiento elimina solo registros que FCM reporte como UNREGISTERED y comprueba ID y token para evitar borrar un registro renovado en paralelo.
 - Los avisos de la captura provienen de AlarmManager local cada cuatro horas, no de las nuevas plantillas de Supabase. Se corrigieron el código web, el plugin y el receptor de ambas apps para cancelar esas alarmas y utilizar FCM. Esta parte requiere compilar, distribuir e instalar versiones nuevas. Las instalaciones anteriores pueden seguir mostrando los avisos locales.
 - No se alteraron tarifas, viajes, pagos ni preferencias de los usuarios.
 - El asesor de seguridad devolvió avisos preexistentes sobre funciones de finanzas y protección de contraseñas. No se modificaron esos módulos.
