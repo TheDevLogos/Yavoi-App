@@ -1,3 +1,5 @@
+import "./rewards-layout.js";
+import "./rewards-layout.css";
 import "./portal.css";
 import {tripDynamicBadge,dynamicReportMarkup} from "./dynamic-pricing-report.js";
 import { walletMarkup, bindWallet, financeTripDetail, offerFinanceDetail, mountFinanceOperations } from "./finance.js";
@@ -3691,9 +3693,9 @@ function rewards() {
   const available = Number(wallet.available_points || 0);
   const lifetime = Number(wallet.lifetime_points || 0);
   const next = wallet.next_level_points ? Math.max(0, Number(wallet.next_level_points) - lifetime) : 0;
-  const levelStartPoints = (driver
-    ? { Activo: 0, Destacado: 300, Élite: 800, Referente: 1600 }
-    : { Explorador: 0, Viajero: 150, Frecuente: 400, Embajador: 900 })[wallet.level] || 0;
+  const levelStartPoints = Number(wallet.level_start_points ?? (driver
+    ? { Activo: 0, Destacado: 507, Élite: 1352, Referente: 2704 }
+    : { Explorador: 0, Viajero: 195, Frecuente: 520, Embajador: 1170 })[wallet.level] ?? 0);
   const levelProgress = wallet.next_level_points
     ? Math.min(100, Math.round(((lifetime - levelStartPoints) / (Number(wallet.next_level_points) - levelStartPoints)) * 100))
     : 100;
@@ -3739,7 +3741,7 @@ function rewards() {
         <span><strong>${tripCount}</strong><small>Viajes completados</small></span>
         ${driver
           ? `<span><strong>${wallet.rating ? `${decimal(wallet.rating)}/5` : "—"}</strong><small>Calificación</small></span><span><strong>${money(wallet.income_cents || 0)}</strong><small>Ingresos generados</small></span>`
-          : `<span><strong>${freeRides.length}</strong><small>Viajes gratis guardados</small></span><span><strong>${wallet.trips_to_free_ride || 15}</strong><small>Viajes al siguiente gratis</small></span>`}
+          : `<span><strong>${freeRides.length}</strong><small>Viajes gratis guardados</small></span><span><strong>${wallet.trips_to_free_ride || wallet.free_ride_every || 20}</strong><small>Viajes al siguiente gratis</small></span>`}
       </div>
     </section>
     ${systemEnabled ? "" : `<div class="notice-strip">${I("pause-circle")} Operaciones pausó temporalmente la acumulación y el canje. Tus puntos y recompensas guardadas se conservan.</div>`}
@@ -3863,7 +3865,7 @@ function maybeShowSchedulePromo() {
   const next = scheduled[0];
   openModal(
     driver && next ? "Tienes un viaje programado" : "Programa tus próximos viajes",
-    `<div class="schedule-promo-slider"><section class="schedule-promo-slide" data-schedule-slide="schedule"><div class="reward-welcome">${I("calendar-clock")}<div><span class="badge">NUEVO EN YAVOI!</span><h3>${driver && next ? `${date(next.scheduled_at)}` : "Organiza tus viajes con tiempo"}</h3><p>${driver && next ? `${e(next.origin)} → ${e(next.destination)}. Revisa el servicio en Mis viajes antes de tu turno.` : "Elige tu ruta y fecha, después repítela diario, semanal o mensual. Cada servicio se guarda por separado para que siempre tengas control."}</p></div></div><div class="next-reward"><small>${driver && next ? "RECORDATORIO" : "CÓMO FUNCIONA"}</small><strong>${driver && next ? "Operaciones puede reservarte con anticipación" : "Programa, confirma y revisa cada fecha"}</strong><p>${driver && next ? "Cuando falten quince minutos, el viaje se activa y podrás iniciar navegación hacia el punto de partida." : "Con tarjeta se confirma cada servicio de forma segura; con efectivo se conserva el detalle de pago para cada viaje."}</p></div><div class="schedule-promo-actions"><button class="btn wide" id="schedule-open">${driver && next ? "Ver mis viajes programados" : "Programar un viaje"} ${I("calendar-plus")}</button><button class="btn secondary wide" id="schedule-next">Ver recompensas ${I("chevron-right")}</button></div></section><section class="schedule-promo-slide hidden" data-schedule-slide="rewards"><div class="reward-welcome">${I(driver ? "star" : "gift")}<div><span class="badge">RECOMPENSAS</span><h3>${S.data.reward_wallet?.available_points || 0} puntos disponibles</h3><p>${driver ? "Tu actividad, ingresos y calificaciones acercan beneficios para tu unidad." : "Cada viaje completado suma Puntos Viajeros y cada 15 viajes locales puedes obtener un viaje Básico gratis."}</p></div></div><div class="schedule-promo-actions"><button class="btn secondary wide" id="schedule-back">${I("chevron-left")} Programar viajes</button><button class="btn wide" id="schedule-rewards">Abrir recompensas ${I("gift")}</button></div></section></div>`,
+    `<div class="schedule-promo-slider"><section class="schedule-promo-slide" data-schedule-slide="schedule"><div class="reward-welcome">${I("calendar-clock")}<div><span class="badge">NUEVO EN YAVOI!</span><h3>${driver && next ? `${date(next.scheduled_at)}` : "Organiza tus viajes con tiempo"}</h3><p>${driver && next ? `${e(next.origin)} → ${e(next.destination)}. Revisa el servicio en Mis viajes antes de tu turno.` : "Elige tu ruta y fecha, después repítela diario, semanal o mensual. Cada servicio se guarda por separado para que siempre tengas control."}</p></div></div><div class="next-reward"><small>${driver && next ? "RECORDATORIO" : "CÓMO FUNCIONA"}</small><strong>${driver && next ? "Operaciones puede reservarte con anticipación" : "Programa, confirma y revisa cada fecha"}</strong><p>${driver && next ? "Cuando falten quince minutos, el viaje se activa y podrás iniciar navegación hacia el punto de partida." : "Con tarjeta se confirma cada servicio de forma segura; con efectivo se conserva el detalle de pago para cada viaje."}</p></div><div class="schedule-promo-actions"><button class="btn wide" id="schedule-open">${driver && next ? "Ver mis viajes programados" : "Programar un viaje"} ${I("calendar-plus")}</button><button class="btn secondary wide" id="schedule-next">Ver recompensas ${I("chevron-right")}</button></div></section><section class="schedule-promo-slide hidden" data-schedule-slide="rewards"><div class="reward-welcome">${I(driver ? "star" : "gift")}<div><span class="badge">RECOMPENSAS</span><h3>${S.data.reward_wallet?.available_points || 0} puntos disponibles</h3><p>${driver ? "Tu actividad, ingresos y calificaciones acercan beneficios para tu unidad." : "Cada viaje completado suma Puntos Viajeros y cada 20 viajes locales puedes obtener un viaje Básico gratis."}</p></div></div><div class="schedule-promo-actions"><button class="btn secondary wide" id="schedule-back">${I("chevron-left")} Programar viajes</button><button class="btn wide" id="schedule-rewards">Abrir recompensas ${I("gift")}</button></div></section></div>`,
   );
   const setSlide = (name) => $$('[data-schedule-slide]').forEach((slide) => slide.classList.toggle("hidden", slide.dataset.scheduleSlide !== name));
   $("#schedule-next").onclick = () => setSlide("rewards");

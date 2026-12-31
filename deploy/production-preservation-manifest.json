@@ -224,8 +224,8 @@
     },
     {
       "file": "assets/operations-v5-entry.js",
-      "sha": "40eb8da351b4e861e170b957e174e3a831c1e04f",
-      "size": 130
+      "sha": "96c808046731420af31c9fd8372b621a05ea939e",
+      "size": 154
     },
     {
       "file": "assets/operations-v5-report.js",
@@ -241,6 +241,11 @@
       "file": "assets/portal-Cfsj2kSx.js",
       "sha": "7d23dd7bfb776152986ecd3a03551ad5cb5ce22a",
       "size": 888209
+    },
+    {
+      "file": "assets/portal-rewards-v2.js",
+      "sha": "6a4b8c8cd1b1da963dffbb03a6b5da78fde382fc",
+      "size": 888272
     },
     {
       "file": "assets/portal-stripe-return-v1.js",
@@ -276,6 +281,16 @@
       "file": "assets/rewards/ride-benefit.png",
       "sha": "2826688aa9b219b91a57472c212dc873edecc951",
       "size": 568030
+    },
+    {
+      "file": "assets/rewards-layout.css",
+      "sha": "300bc318c3a8228893fc9275c785cf26fca28c6a",
+      "size": 1824
+    },
+    {
+      "file": "assets/rewards-layout.js",
+      "sha": "c7281f368b31749e1fcb889fbd7fb7a2cf261da8",
+      "size": 1822
     },
     {
       "file": "assets/rolldown-runtime-XKyaHtl9.js",
@@ -434,8 +449,8 @@
     },
     {
       "file": "portal.html",
-      "sha": "e9d36c00d16873038a1bebe03fc30b3f81aedb3d",
-      "size": 1670
+      "sha": "247f0f4471a92f5b12451738e77afe216fa97032",
+      "size": 1727
     },
     {
       "file": "privacidad.html",
@@ -469,8 +484,8 @@
     },
     {
       "file": "sw.js",
-      "sha": "6043dcbf9b6bbdfe0372cfc4c54f12ff35317a52",
-      "size": 3538
+      "sha": "b4eae351048949fc33af711b33ff6c0eb8b61f4d",
+      "size": 3539
     },
     {
       "file": "terminos.html",
@@ -483,9 +498,9 @@
       "size": 1503
     }
   ],
-  "production_deployment": "dpl_GUHWKBeoZMZKuiExdxHBwNRPXN9t",
-  "preview_deployment": "dpl_C5urFBTQJdGd5FpVz1MyWcxQi5NM",
-  "previous_production": "dpl_pkDMzA54FB75xBTxQan1R1PAGoQQ",
+  "production_deployment": "dpl_zPup4nzuCT9WsAfs1NE4Nwdhz8W1",
+  "preview_deployment": "dpl_GjdjFA1XT9FUm8UVMdvekWPYuW3b",
+  "previous_production": "dpl_GUHWKBeoZMZKuiExdxHBwNRPXN9t",
   "stripe_return_changed_files": [
     "assets/operations-v5-entry.js",
     "assets/portal-stripe-return-v1.js",
@@ -493,6 +508,14 @@
     "assets/stripe-return-page.js",
     "assets/stripe-return-routing.mjs",
     "stripe-return.html",
+    "sw.js"
+  ],
+  "rewards_layout_changed_files": [
+    "assets/operations-v5-entry.js",
+    "assets/portal-rewards-v2.js",
+    "assets/rewards-layout.css",
+    "assets/rewards-layout.js",
+    "portal.html",
     "sw.js"
   ]
 }
