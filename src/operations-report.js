@@ -1,3 +1,4 @@
+import {dynamicReportSections} from "./dynamic-pricing-report.js";
 import { escapeHtml as e, money } from "./domain.js";
 
 export const reportNames = Object.freeze({
@@ -138,6 +139,7 @@ export function reportSections(report = {}, type = "overview") {
   const commercial = report.commercial_summary || {};
   const regulatory = report.regulatory || {};
   if (type === "overview") return [
+    ...dynamicReportSections(report),
     {
       title: "Indicadores por periodo",
       head: ["Periodo", "Viajes", "Completados", "Ingresos", "Comisión Yavoi!"],
@@ -185,7 +187,8 @@ export function reportSections(report = {}, type = "overview") {
       body: (report.drivers || []).map((item) => [item.full_name, num(item.completed), money(item.gross_cents), item.rating ? `${item.rating}/5` : "Sin datos", num(item.incidents)]),
     },
   ];
-  if (type === "drivers") return [{
+  if (type === "drivers") return [
+    ...dynamicReportSections(report),{
     title: "Rendimiento individual",
     head: ["Conductor / unidad", "Viajes", "Bruto", "Ingreso conductor", "Comisión", "Rating", "Incidentes"],
     body: (report.drivers || []).map((item) => [`${item.full_name}\n${item.vehicle || "Sin unidad"} · ${item.plate || "Sin placas"}`, num(item.completed), money(item.gross_cents), money(item.driver_earnings_cents), money(item.platform_commission_cents), item.rating ? `${item.rating}/5 (${item.ratings_count})` : "Sin datos", num(item.incidents)]),

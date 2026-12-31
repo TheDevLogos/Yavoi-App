@@ -1,5 +1,7 @@
 # Yavoi! — demanda regional por hora y olas de cercanía
 
+> La escala de multiplicadores fue sustituida por [tarifa gradual y estadísticas de Operaciones](gentle-surge-operations-production.md). Se conservan la ventana regional por hora y las olas de cercanía.
+
 Implementado el 30 de diciembre de 2026, hora de Chihuahua. Política `regional-hourly-v4`, aplicada en Supabase de producción. Este documento sustituye el cálculo por cuadrantes de 15 minutos de las versiones anteriores. Las 500 solicitudes son un escenario futuro de crecimiento, no una afirmación del tráfico actual.
 
 ## 1. Una decisión para toda la región
