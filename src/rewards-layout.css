@@ -1,0 +1,27 @@
+/* Leave the next reward visible; size against the carousel, never the viewport. */
+.reward-carousel-track .reward-card{
+  flex:0 0 min(280px,76%)!important;
+  width:min(280px,76%);min-width:0;
+  grid-template-columns:82px minmax(0,1fr);
+  grid-template-rows:minmax(0,1fr) auto;
+  min-height:150px;display:grid;
+}
+.reward-carousel-track .reward-card-art{height:auto!important;min-height:148px;grid-row:1/-1}
+.reward-carousel-track .reward-card-copy{padding:10px 10px 6px;min-width:0}
+.reward-carousel-track .reward-card h3{font-size:15px!important;line-height:1.25}
+.reward-carousel-track .reward-card p{font-size:12px!important;line-height:1.35}
+.reward-carousel-track .reward-card-cost{font-size:12px!important;padding:4px 6px;white-space:normal}
+.reward-carousel-track .reward-card>.btn{grid-column:2;min-height:44px;width:calc(100% - 10px);margin:0 0 8px;padding:7px;font-size:12px}
+.reward-carousel-track{gap:12px;padding-bottom:8px;scroll-padding-inline:2px}
+.reward-slide-hint{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:3px 0 8px;color:var(--muted,#526477);font-size:12px}
+@media(max-width:650px){
+  /* Reserve the real fixed-nav height once, instead of stacking workspace/main padding. */
+  .app-shell .workspace{padding-bottom:0}
+  .app-shell .workspace main{min-height:0;padding-bottom:calc(var(--yv-bottom-nav-height,90px) + 12px)}
+  .app-shell #page-content>:last-child{margin-bottom:0}
+  .reward-carousel-track .reward-card{flex-basis:76%!important;width:76%;grid-template-columns:72px minmax(0,1fr);min-height:144px}
+  .reward-carousel-track .reward-card-art{min-height:142px}
+  .reward-carousel-track .reward-card-copy{padding:9px 9px 5px}
+  .reward-carousel-track .reward-card h3{font-size:14px!important}
+  .reward-carousel-track .reward-card p{font-size:11px!important}
+}

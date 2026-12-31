@@ -1,0 +1,521 @@
+{
+  "base_deployment": "dpl_HCamMP1nNRvp6R21qr2YGXg4E6EH",
+  "project": "prj_bbDv2MW3DQQcZzku3SZI1oXn19qT",
+  "files": [
+    {
+      "file": "assets/client-CjOFT06E.js",
+      "sha": "0434987318ec2e971fc652f9aa5537041a74bded",
+      "size": 215629
+    },
+    {
+      "file": "assets/dist-ZWQzrzai.js",
+      "sha": "23bf6851dfe9919f6d0d9d5bd936263393fc13f2",
+      "size": 7757
+    },
+    {
+      "file": "assets/feature-cards/driver-earnings.png",
+      "sha": "a1cc8e12c1c4809c37d0162273ddb2ffa11f4b30",
+      "size": 638823
+    },
+    {
+      "file": "assets/feature-cards/driver-go-online.png",
+      "sha": "dd398ebe47e08d56517f663919372aa8c6ca7857",
+      "size": 663152
+    },
+    {
+      "file": "assets/feature-cards/driver-history.png",
+      "sha": "6d87fcead159570844d1d0612cb12031b41abc09",
+      "size": 643168
+    },
+    {
+      "file": "assets/feature-cards/driver-offers.png",
+      "sha": "bd3b61a5efe4b6d4cea2d4a5a162024c784ffae5",
+      "size": 643176
+    },
+    {
+      "file": "assets/feature-cards/driver-profile.png",
+      "sha": "73e26031d4fd92066d161c81180b6c70c1dc4130",
+      "size": 620498
+    },
+    {
+      "file": "assets/feature-cards/driver-rewards.png",
+      "sha": "014540b104247740d0392fb9296e217933ff9679",
+      "size": 639609
+    },
+    {
+      "file": "assets/feature-cards/driver-safety.png",
+      "sha": "6311e67f1a3d62c20b4560741fe717201915a303",
+      "size": 670878
+    },
+    {
+      "file": "assets/feature-cards/driver-schedule.png",
+      "sha": "d5457336bba879f3b1de3eede31b28770d60da94",
+      "size": 664444
+    },
+    {
+      "file": "assets/feature-cards/passenger-help.png",
+      "sha": "ff32aebaab6dce02b4288859f2e536f6c133639b",
+      "size": 633203
+    },
+    {
+      "file": "assets/feature-cards/passenger-payments.png",
+      "sha": "1bb70c2097df793bca963e8c33cea1d04fb2d171",
+      "size": 740607
+    },
+    {
+      "file": "assets/feature-cards/passenger-plan-routes.png",
+      "sha": "b91d449b6c5bf3cc9469465486e1415d797f6332",
+      "size": 664068
+    },
+    {
+      "file": "assets/feature-cards/passenger-reserve-ahead.png",
+      "sha": "24650965626cf61301db1d363b9292c32b67c72d",
+      "size": 696749
+    },
+    {
+      "file": "assets/feature-cards/passenger-rewards.png",
+      "sha": "8001ade4a4652943e0edce6f66c803345c257bfd",
+      "size": 657939
+    },
+    {
+      "file": "assets/feature-cards/passenger-safety.png",
+      "sha": "b370e3f5a3320728b6197b999bb9e56c267db00e",
+      "size": 693654
+    },
+    {
+      "file": "assets/feature-cards/passenger-saved-places.png",
+      "sha": "34f5294091ad50294b7a258a19aed69080ce1111",
+      "size": 660528
+    },
+    {
+      "file": "assets/feature-cards/passenger-track-trip.png",
+      "sha": "e94e13e5f4f0ceffd20f44860c948bbe4a74effa",
+      "size": 600185
+    },
+    {
+      "file": "assets/html2canvas-Bw0OShmD.js",
+      "sha": "b0e08f1f9f2b600dcef1430b825f285b6b65e4d5",
+      "size": 199409
+    },
+    {
+      "file": "assets/index.es-DXSY2Xap.js",
+      "sha": "beec15a153a029d8a92766e1af7afbca55bd8184",
+      "size": 151575
+    },
+    {
+      "file": "assets/jspdf.es.min-_ZXXnvky.js",
+      "sha": "1eb65926436410209e9b3c5e5ddd8649782e7a3a",
+      "size": 399155
+    },
+    {
+      "file": "assets/jspdf.plugin.autotable-2eOJeXl-.js",
+      "sha": "d3d91ac4198042f0db5a043b59af6174b357d138",
+      "size": 30301
+    },
+    {
+      "file": "assets/landing-BMz18A5n.js",
+      "sha": "93ee9e21a76bc5791a90caaff5cf914fb434f561",
+      "size": 16588
+    },
+    {
+      "file": "assets/landing-characters/driver-services-character.png",
+      "sha": "753860a47d84d942845636f01e705e5d033fd68f",
+      "size": 1989307
+    },
+    {
+      "file": "assets/landing-characters/passenger-rewards-character.png",
+      "sha": "7274a4f4940f9639966ac8f80a84b305ec41e438",
+      "size": 2064702
+    },
+    {
+      "file": "assets/landing-characters/passengers-plan-trip.png",
+      "sha": "2c4280bfe13b6fe14cb90f7825e70fd1a34495fe",
+      "size": 2129777
+    },
+    {
+      "file": "assets/landing-characters/sim-overlay-driver.png",
+      "sha": "98977845be1f4b79469e6e2a5d0418e911dc9beb",
+      "size": 1593074
+    },
+    {
+      "file": "assets/landing-characters/sim-overlay-feedback.png",
+      "sha": "351c8110356cbd479a7b05070630c1eb61161386",
+      "size": 2061700
+    },
+    {
+      "file": "assets/landing-characters/sim-overlay-passenger.png",
+      "sha": "5675b91472bb893341d4cdd9316a97f5ccdbed10",
+      "size": 2046874
+    },
+    {
+      "file": "assets/landing-vh-t_kPv.css",
+      "sha": "84945d0c9410aec4dd4b127af716fb6bad75599e",
+      "size": 15095
+    },
+    {
+      "file": "assets/leaflet-src-DCQ7Vbac.js",
+      "sha": "05ac6632ef6d5d075331b70884c0501bcfc2c74f",
+      "size": 148604
+    },
+    {
+      "file": "assets/legal-Uycd9r_5.css",
+      "sha": "055f3a1c9d66241869383e93e08d1f2a692a111a",
+      "size": 5276
+    },
+    {
+      "file": "assets/map-car-top.svg",
+      "sha": "13172e76f0a5f58f115657662bb5bf28852062ba",
+      "size": 1505
+    },
+    {
+      "file": "assets/map-destination.svg",
+      "sha": "8804ec6be82c44d3d8f1e53da289e88ec1209fd3",
+      "size": 667
+    },
+    {
+      "file": "assets/map-origin.svg",
+      "sha": "df9947198e6d8f06a3b9cdba303103ffa36bee1c",
+      "size": 594
+    },
+    {
+      "file": "assets/map-vehicles/basic.svg",
+      "sha": "22134e3730a23431632d6eac34e889485ef757c5",
+      "size": 1016
+    },
+    {
+      "file": "assets/map-vehicles/commercial.svg",
+      "sha": "e6a653ba6308f226db2d898074420866bdc3a342",
+      "size": 1027
+    },
+    {
+      "file": "assets/map-vehicles/large.svg",
+      "sha": "4cfcf86ae575154e3cc35468954c6c1561a5db31",
+      "size": 1036
+    },
+    {
+      "file": "assets/map-vehicles/pickup.svg",
+      "sha": "6684367a896e8de30faf82d34c8e6c447fb0ab9c",
+      "size": 968
+    },
+    {
+      "file": "assets/map-vehicles/plus.svg",
+      "sha": "0f7a73096e0dc411aa92875577ce85b14cbf56a1",
+      "size": 1125
+    },
+    {
+      "file": "assets/modulepreload-polyfill-P2Xu9kJm.js",
+      "sha": "367056bb5121de773eea41ede9cd2fefe7064810",
+      "size": 670
+    },
+    {
+      "file": "assets/onboarding/driver-first-steps.png",
+      "sha": "c1a7be62c7dc3d2a1f98a7fd7b5fb6f3d2916e97",
+      "size": 2191596
+    },
+    {
+      "file": "assets/onboarding/driver-stripe-wallet.png",
+      "sha": "56e22dea967569cd9766199fcdda4e99ce6df066",
+      "size": 2023052
+    },
+    {
+      "file": "assets/operations-enhancement-v5.js",
+      "sha": "44da3b18283c3bb9faf07f3ba6efa0353be56e94",
+      "size": 9615
+    },
+    {
+      "file": "assets/operations-v5-entry.js",
+      "sha": "96c808046731420af31c9fd8372b621a05ea939e",
+      "size": 154
+    },
+    {
+      "file": "assets/operations-v5-report.js",
+      "sha": "dd1575cb7b53fd1acc80764d10b5fb8646f1e563",
+      "size": 4424
+    },
+    {
+      "file": "assets/portal-CF4u60MO.css",
+      "sha": "3115dc49ff664fa412ad5892b483b0d8f33c78de",
+      "size": 207414
+    },
+    {
+      "file": "assets/portal-Cfsj2kSx.js",
+      "sha": "7d23dd7bfb776152986ecd3a03551ad5cb5ce22a",
+      "size": 888209
+    },
+    {
+      "file": "assets/portal-rewards-v2.js",
+      "sha": "6a4b8c8cd1b1da963dffbb03a6b5da78fde382fc",
+      "size": 888272
+    },
+    {
+      "file": "assets/portal-stripe-return-v1.js",
+      "sha": "2e579ca01e0537fe25e4179bcac53b6e7c03a99c",
+      "size": 888222
+    },
+    {
+      "file": "assets/preload-helper-Czpn1I53.js",
+      "sha": "b04fb92ac6915d331fc0e7eb3804d06a3312195e",
+      "size": 1196
+    },
+    {
+      "file": "assets/purify.es-B_dfWLHp.js",
+      "sha": "caaab2802bc0653afa1a848d317fb925fde89cac",
+      "size": 30470
+    },
+    {
+      "file": "assets/rewards/driver-recognition.png",
+      "sha": "e13604e6649213ed5b2bf58f4f352820057c69bf",
+      "size": 600755
+    },
+    {
+      "file": "assets/rewards/passenger-points.png",
+      "sha": "0ec370dd54ff48c59eb6202874c206efa3f1cb35",
+      "size": 545996
+    },
+    {
+      "file": "assets/rewards/referral.png",
+      "sha": "8f210114a857ab52abbefc406673a73968fe6e2f",
+      "size": 627679
+    },
+    {
+      "file": "assets/rewards/ride-benefit.png",
+      "sha": "2826688aa9b219b91a57472c212dc873edecc951",
+      "size": 568030
+    },
+    {
+      "file": "assets/rewards-layout.css",
+      "sha": "300bc318c3a8228893fc9275c785cf26fca28c6a",
+      "size": 1824
+    },
+    {
+      "file": "assets/rewards-layout.js",
+      "sha": "c7281f368b31749e1fcb889fbd7fb7a2cf261da8",
+      "size": 1822
+    },
+    {
+      "file": "assets/rolldown-runtime-XKyaHtl9.js",
+      "sha": "3ba1d9146d949817703a7ea4a9b581d2f68da92f",
+      "size": 726
+    },
+    {
+      "file": "assets/services/basic.webp",
+      "sha": "ff86fe3ef70ab84417831ba3a7d4d6cfb04791fc",
+      "size": 42626
+    },
+    {
+      "file": "assets/services/commercial.webp",
+      "sha": "020bcb90541a3dd6dc7a17c9c7cd5db51b5dcd89",
+      "size": 25426
+    },
+    {
+      "file": "assets/services/large.webp",
+      "sha": "2a1874c45e12f91a397bf9c5e50c9e3853facbbb",
+      "size": 49342
+    },
+    {
+      "file": "assets/services/pickup.webp",
+      "sha": "3fa1d7b6de516bae33de67bfe2e3a54b14123da8",
+      "size": 25588
+    },
+    {
+      "file": "assets/services/plus.webp",
+      "sha": "e0605ab148ee0aef49f58ce30268a869a0d1c1ca",
+      "size": 30290
+    },
+    {
+      "file": "assets/stripe-return-client.js",
+      "sha": "e9cf3c9dbff5dd5ce0a670028f01ce96ab74def9",
+      "size": 2492
+    },
+    {
+      "file": "assets/stripe-return-page.js",
+      "sha": "99b7c7d54dae6a71fff012d23b93d805dfd6fdb0",
+      "size": 962
+    },
+    {
+      "file": "assets/stripe-return-routing.mjs",
+      "sha": "ac294985340694b4c3add45a73fc63049ed07838",
+      "size": 1529
+    },
+    {
+      "file": "assets/stripeConnect-Z5Sms2q9.js",
+      "sha": "49e31c86e2a29b8c0124baef2d5cae1d18208937",
+      "size": 1295
+    },
+    {
+      "file": "assets/styles-d59NPafW.css",
+      "sha": "dff08554bc9c5ccd6b166e4041a6612bce1d2bb4",
+      "size": 41271
+    },
+    {
+      "file": "assets/typeof-B5XbjTb1.js",
+      "sha": "c8f5c4386c851dbd56b3b3a85b258d104073e264",
+      "size": 271
+    },
+    {
+      "file": "assets/web-61UxAI1i.js",
+      "sha": "ea60ae5cd78893eb58548092a630d423e68f1968",
+      "size": 195
+    },
+    {
+      "file": "assets/yavoi-logo-CuLISvjo.png",
+      "sha": "54791f3f578360310ae25961616b577c2906f507",
+      "size": 174662
+    },
+    {
+      "file": "assets/yavoi-logo.png",
+      "sha": "54791f3f578360310ae25961616b577c2906f507",
+      "size": 174662
+    },
+    {
+      "file": "documents/carta-aceptacion-vialidad-chihuahua.pdf",
+      "sha": "75c034d9a009cf199a40f9d7e96ba143eeac5c6d",
+      "size": 455585
+    },
+    {
+      "file": "documents/carta-compromiso-politicas-yavoi.pdf",
+      "sha": "0116a471a3917336ecb3b5e68b0141694952628c",
+      "size": 455788
+    },
+    {
+      "file": "eliminar-cuenta.html",
+      "sha": "b7695d816d7cd6c02f6e1642e130210c010cb474",
+      "size": 4945
+    },
+    {
+      "file": "fonts/inter-latin.woff2",
+      "sha": "1dc044f4824fd5af6bfed67fee48be70fa069f3f",
+      "size": 48432
+    },
+    {
+      "file": "fonts/nunito-latin.woff2",
+      "sha": "c67f96573543ec91b416b0da07f979f80b89b6b6",
+      "size": 39152
+    },
+    {
+      "file": "google491636237c18d9b0.html",
+      "sha": "42f503cf5374da390bad5b068768d7c3dc8a4df3",
+      "size": 54
+    },
+    {
+      "file": "icons/apple-touch-icon.png",
+      "sha": "935cfd8d069f0d59167173beb9d7518c87961e4c",
+      "size": 47627
+    },
+    {
+      "file": "icons/yavoi-192.png",
+      "sha": "700ca4a65917de7f311b1e603e69ad5ac6b6d0e6",
+      "size": 53438
+    },
+    {
+      "file": "icons/yavoi-512.png",
+      "sha": "8a70eb1c1ad6e1812aa20527a4c38684d82604cc",
+      "size": 225752
+    },
+    {
+      "file": "icons/yavoi-app-icon.svg",
+      "sha": "f7fd16220440005374ad7bc38701294da677dc66",
+      "size": 509
+    },
+    {
+      "file": "icons/yavoi-maskable-512.png",
+      "sha": "ff266f725bd75c530ae64536867613c8a306549f",
+      "size": 209753
+    },
+    {
+      "file": "index.html",
+      "sha": "68d79f479994ddd7762717ed02550ab923539e3e",
+      "size": 34085
+    },
+    {
+      "file": "manifest.webmanifest",
+      "sha": "238994783ca413aed6735bd7dc1e6baaed182ef7",
+      "size": 1069
+    },
+    {
+      "file": "offline.html",
+      "sha": "f85425e54a2e633646a0a4e47a8f3351bcb24c88",
+      "size": 1017
+    },
+    {
+      "file": "payment-brand/drive.png",
+      "sha": "9eabe574dcdac6065ba021acd425baf751dced60",
+      "size": 1286344
+    },
+    {
+      "file": "payment-brand/logo.png",
+      "sha": "8a70eb1c1ad6e1812aa20527a4c38684d82604cc",
+      "size": 225752
+    },
+    {
+      "file": "portal.html",
+      "sha": "247f0f4471a92f5b12451738e77afe216fa97032",
+      "size": 1727
+    },
+    {
+      "file": "privacidad.html",
+      "sha": "4e5bd938f71cb4c5839049be35175b0317ec7ac3",
+      "size": 19777
+    },
+    {
+      "file": "robots.txt",
+      "sha": "e92dce7f6fdba7f635f79561ca5203bed73c8338",
+      "size": 74
+    },
+    {
+      "file": "sitemap.xml",
+      "sha": "4c4d7f3d4b5a2ece3f295ac3be4f00af5f14c516",
+      "size": 359
+    },
+    {
+      "file": "stripe-connect.css",
+      "sha": "43d68e643c199ed80c168e890d914cb4796d62c9",
+      "size": 553
+    },
+    {
+      "file": "stripe-connect.html",
+      "sha": "a2d194246bf61fbb60966f23416114750e798e49",
+      "size": 929
+    },
+    {
+      "file": "stripe-return.html",
+      "sha": "6394f0d9031ed47dd078054471a2322a32df4d32",
+      "size": 804
+    },
+    {
+      "file": "sw.js",
+      "sha": "b4eae351048949fc33af711b33ff6c0eb8b61f4d",
+      "size": 3539
+    },
+    {
+      "file": "terminos.html",
+      "sha": "a2c4e9acb06653609106ee6d09e76206dc851dbc",
+      "size": 17729
+    },
+    {
+      "file": "vercel.json",
+      "sha": "18ec34062251ca89acedf9754c3773c353d5e237",
+      "size": 1503
+    }
+  ],
+  "production_deployment": "dpl_zPup4nzuCT9WsAfs1NE4Nwdhz8W1",
+  "preview_deployment": "dpl_GjdjFA1XT9FUm8UVMdvekWPYuW3b",
+  "previous_production": "dpl_GUHWKBeoZMZKuiExdxHBwNRPXN9t",
+  "stripe_return_changed_files": [
+    "assets/operations-v5-entry.js",
+    "assets/portal-stripe-return-v1.js",
+    "assets/stripe-return-client.js",
+    "assets/stripe-return-page.js",
+    "assets/stripe-return-routing.mjs",
+    "stripe-return.html",
+    "sw.js"
+  ],
+  "rewards_layout_changed_files": [
+    "assets/operations-v5-entry.js",
+    "assets/portal-rewards-v2.js",
+    "assets/rewards-layout.css",
+    "assets/rewards-layout.js",
+    "portal.html",
+    "sw.js"
+  ]
+}

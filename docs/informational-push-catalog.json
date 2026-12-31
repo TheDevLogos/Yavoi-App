@@ -1,0 +1,302 @@
+[
+  {
+    "id": "info-passenger-01",
+    "audience": "passenger",
+    "title": "¡Tus planes empiezan aquí! 📍",
+    "body": "Para el trabajo, las compras o una visita: abre Yavoi! y consulta las opciones para tu próxima salida."
+  },
+  {
+    "id": "info-passenger-02",
+    "audience": "passenger",
+    "title": "Conoce lo que Yavoi! tiene para ti ✨",
+    "body": "Date una vuelta por la app y descubre sus herramientas, consejos y avisos."
+  },
+  {
+    "id": "info-passenger-03",
+    "audience": "passenger",
+    "title": "Tus lugares, a la mano 🏠",
+    "body": "Guarda casa, trabajo o tus destinos frecuentes para encontrarlos más fácil al preparar una salida."
+  },
+  {
+    "id": "info-passenger-04",
+    "audience": "passenger",
+    "title": "Muévete con información clara 💡",
+    "body": "Consulta cómo se calcula la tarifa y revisa el total antes de confirmar una solicitud."
+  },
+  {
+    "id": "info-passenger-05",
+    "audience": "passenger",
+    "title": "Una cuenta al día ayuda 🙌",
+    "body": "Revisa tu nombre, teléfono y datos de perfil para mantener tu cuenta actualizada."
+  },
+  {
+    "id": "info-passenger-06",
+    "audience": "passenger",
+    "title": "Tu seguridad merece un momento 🛡️",
+    "body": "Conoce las herramientas y recomendaciones de seguridad disponibles desde tu perfil."
+  },
+  {
+    "id": "info-passenger-07",
+    "audience": "passenger",
+    "title": "Que alguien de confianza esté cerca 💛",
+    "body": "Revisa tu contacto de emergencia y mantén sus datos actualizados."
+  },
+  {
+    "id": "info-passenger-08",
+    "audience": "passenger",
+    "title": "Tus puntos también cuentan 🎉",
+    "body": "Entra a Recompensas y conoce tus puntos, requisitos y beneficios disponibles."
+  },
+  {
+    "id": "info-passenger-09",
+    "audience": "passenger",
+    "title": "Un beneficio puede estar esperándote 🎁",
+    "body": "Explora Recompensas y revisa las condiciones de cada opción antes de elegir."
+  },
+  {
+    "id": "info-passenger-10",
+    "audience": "passenger",
+    "title": "Lo bueno se comparte 🤝",
+    "body": "Conoce la sección de invitaciones y revisa cómo funcionan los referidos en Yavoi!."
+  },
+  {
+    "id": "info-passenger-11",
+    "audience": "passenger",
+    "title": "Planea con un poco de tiempo 🗓️",
+    "body": "Explora las opciones para organizar tus próximas salidas desde Yavoi!."
+  },
+  {
+    "id": "info-passenger-12",
+    "audience": "passenger",
+    "title": "Tu historial tiene respuestas 📋",
+    "body": "En Mis viajes puedes consultar los detalles de tus servicios anteriores."
+  },
+  {
+    "id": "info-passenger-13",
+    "audience": "passenger",
+    "title": "¿Una duda? Empieza por aquí 💬",
+    "body": "Consulta la ayuda y las opciones de contacto disponibles en Yavoi!."
+  },
+  {
+    "id": "info-passenger-14",
+    "audience": "passenger",
+    "title": "Enterarte es más fácil 📬",
+    "body": "Visita tu Bandeja de Entrada para conocer avisos y novedades de Yavoi!."
+  },
+  {
+    "id": "info-passenger-15",
+    "audience": "passenger",
+    "title": "Tus avisos, a tu gusto 🔔",
+    "body": "Revisa tus preferencias de notificaciones y elige si quieres recibir novedades."
+  },
+  {
+    "id": "info-passenger-16",
+    "audience": "passenger",
+    "title": "Cuida el acceso a tu cuenta 🔐",
+    "body": "Evita compartir contraseñas o códigos de acceso. Tu cuenta es personal."
+  },
+  {
+    "id": "info-passenger-17",
+    "audience": "passenger",
+    "title": "Un buen punto de encuentro ayuda 📍",
+    "body": "Al planear una salida, elige un lugar seguro donde un vehículo pueda detenerse."
+  },
+  {
+    "id": "info-passenger-18",
+    "audience": "passenger",
+    "title": "Conoce tus opciones de pago 💳",
+    "body": "Revisa los métodos disponibles en tu perfil y cómo funciona cada uno."
+  },
+  {
+    "id": "info-passenger-19",
+    "audience": "passenger",
+    "title": "Una tarifa que puede cambiar 💡",
+    "body": "Cuando aumenta la demanda, la tarifa puede subir. Consulta siempre la cotización vigente."
+  },
+  {
+    "id": "info-passenger-20",
+    "audience": "passenger",
+    "title": "Tu opinión nos ayuda a mejorar 💛",
+    "body": "Comparte tus comentarios desde los canales de atención de Yavoi!."
+  },
+  {
+    "id": "info-passenger-21",
+    "audience": "passenger",
+    "title": "Tu privacidad también importa 🔒",
+    "body": "Consulta el aviso de privacidad y conoce cómo se utilizan tus datos."
+  },
+  {
+    "id": "info-passenger-22",
+    "audience": "passenger",
+    "title": "Conoce las reglas con calma 📖",
+    "body": "Las condiciones del servicio están disponibles para que las consultes cuando lo necesites."
+  },
+  {
+    "id": "info-passenger-23",
+    "audience": "passenger",
+    "title": "Haz espacio para tus planes ☀️",
+    "body": "¿Tienes una salida pendiente? Abre Yavoi! y conoce las opciones disponibles."
+  },
+  {
+    "id": "info-passenger-24",
+    "audience": "passenger",
+    "title": "Un detalle que facilita tu salida 📱",
+    "body": "Revisa que Yavoi! tenga los permisos necesarios para ubicar tu punto de salida."
+  },
+  {
+    "id": "info-passenger-25",
+    "audience": "passenger",
+    "title": "Sigamos moviéndonos juntos 💛",
+    "body": "Gracias por ser parte de Yavoi! Entra a la app y mantente al tanto de sus novedades."
+  },
+  {
+    "id": "info-driver-01",
+    "audience": "driver",
+    "title": "Tu próxima jornada empieza contigo 🚗",
+    "body": "Cuando estés listo y estacionado, abre Drive y revisa tu disponibilidad para recibir solicitudes."
+  },
+  {
+    "id": "info-driver-02",
+    "audience": "driver",
+    "title": "Conoce mejor tu Drive ✨",
+    "body": "Explora tus herramientas, ingresos y avisos antes de salir. Unos minutos pueden ayudarte a organizarte."
+  },
+  {
+    "id": "info-driver-03",
+    "audience": "driver",
+    "title": "Tus ingresos, más claros 💰",
+    "body": "Consulta en Mis ingresos los movimientos y detalles de tus ganancias."
+  },
+  {
+    "id": "info-driver-04",
+    "audience": "driver",
+    "title": "Efectivo y tarjeta, cada uno en su lugar 📊",
+    "body": "Revisa por separado los cobros en efectivo y los pagos electrónicos en tu resumen."
+  },
+  {
+    "id": "info-driver-05",
+    "audience": "driver",
+    "title": "Planea tu jornada a tu ritmo 🗓️",
+    "body": "Organiza tus horarios y descansos. Tú decides cuándo ponerte disponible."
+  },
+  {
+    "id": "info-driver-06",
+    "audience": "driver",
+    "title": "Tu perfil también da confianza 📸",
+    "body": "Mantén actualizados tu foto y los datos de tu vehículo para que puedan reconocerte."
+  },
+  {
+    "id": "info-driver-07",
+    "audience": "driver",
+    "title": "Documentos al día, menos pendientes 📋",
+    "body": "Revisa las vigencias de tu licencia, seguro y documentos desde tu perfil."
+  },
+  {
+    "id": "info-driver-08",
+    "audience": "driver",
+    "title": "Tu Bandeja tiene información útil 📬",
+    "body": "Consulta los avisos de Operaciones y atiende los pendientes de tu cuenta."
+  },
+  {
+    "id": "info-driver-09",
+    "audience": "driver",
+    "title": "Tu esfuerzo también suma 🎉",
+    "body": "Entra a Recompensas para consultar puntos, avances y beneficios disponibles."
+  },
+  {
+    "id": "info-driver-10",
+    "audience": "driver",
+    "title": "Ponle nombre a tu siguiente meta 🎯",
+    "body": "Explora las opciones de Recompensas y revisa sus requisitos antes de elegir un beneficio."
+  },
+  {
+    "id": "info-driver-11",
+    "audience": "driver",
+    "title": "Conoce la tarifa por demanda 📈",
+    "body": "Si aumentan las solicitudes, algunas zonas pueden tener tarifa dinámica. Revisa siempre la ganancia de cada oferta."
+  },
+  {
+    "id": "info-driver-12",
+    "audience": "driver",
+    "title": "Conectarte ayuda a mover la ciudad 💛",
+    "body": "Cuando estés listo, ponte disponible en Drive y participa en las solicitudes que recibas."
+  },
+  {
+    "id": "info-driver-13",
+    "audience": "driver",
+    "title": "Tu ganancia merece una revisión 💡",
+    "body": "Consulta el desglose de cada oferta: tarifa, comisión e impuestos. Decide con información clara."
+  },
+  {
+    "id": "info-driver-14",
+    "audience": "driver",
+    "title": "Una pausa también es parte del camino ☕",
+    "body": "Planea descansos, toma agua y detente si te sientes cansado. Tu bienestar es primero."
+  },
+  {
+    "id": "info-driver-15",
+    "audience": "driver",
+    "title": "Antes de salir, revisa tu unidad 🔧",
+    "body": "Llantas, luces, frenos y combustible: una revisión puede ayudarte a preparar mejor tu jornada."
+  },
+  {
+    "id": "info-driver-16",
+    "audience": "driver",
+    "title": "Primero estaciona, después revisa 🛡️",
+    "body": "Para consultar mensajes o cambiar datos en Drive, detente en un lugar seguro."
+  },
+  {
+    "id": "info-driver-17",
+    "audience": "driver",
+    "title": "Un trato amable se recuerda 🙌",
+    "body": "El respeto y una comunicación clara ayudan a dar una mejor experiencia."
+  },
+  {
+    "id": "info-driver-18",
+    "audience": "driver",
+    "title": "Que tu unidad dé una buena impresión ✨",
+    "body": "Un espacio limpio y cómodo hace la diferencia. Prepáralo antes de conectarte."
+  },
+  {
+    "id": "info-driver-19",
+    "audience": "driver",
+    "title": "Tu ubicación ayuda a encontrarte 📍",
+    "body": "Revisa los permisos de ubicación de Drive antes de comenzar tu jornada."
+  },
+  {
+    "id": "info-driver-20",
+    "audience": "driver",
+    "title": "Mantén tus alertas listas 🔔",
+    "body": "Revisa los permisos de notificaciones para enterarte de solicitudes y avisos importantes."
+  },
+  {
+    "id": "info-driver-21",
+    "audience": "driver",
+    "title": "Revisa tu resumen con calma 📊",
+    "body": "Consulta tus servicios anteriores y sus detalles para llevar mejor el control de tu actividad."
+  },
+  {
+    "id": "info-driver-22",
+    "audience": "driver",
+    "title": "Tu cuenta es personal 🔐",
+    "body": "No compartas contraseñas ni códigos. Revisa tus datos y cuida el acceso a Drive."
+  },
+  {
+    "id": "info-driver-23",
+    "audience": "driver",
+    "title": "¿Necesitas orientación? 💬",
+    "body": "Consulta la ayuda y los canales de atención de Yavoi! desde la app."
+  },
+  {
+    "id": "info-driver-24",
+    "audience": "driver",
+    "title": "Seguridad que se prepara 🛡️",
+    "body": "Conoce las recomendaciones de seguridad y revisa tu contacto de emergencia antes de salir."
+  },
+  {
+    "id": "info-driver-25",
+    "audience": "driver",
+    "title": "Gracias por mover a nuestra comunidad 💛",
+    "body": "Tu tiempo y tu trabajo cuentan. Mantente al tanto de los avisos y novedades en Drive."
+  }
+]
