@@ -1,5 +1,7 @@
 # Yavoi! — capacidad, una reserva y demanda escalable
 
+> Política histórica. El cálculo vigente fue sustituido por [demanda regional por hora y olas de cercanía](regional-hourly-demand-waves.md).
+
 Actualización: 30 de diciembre de 2026, hora de Chihuahua.
 
 ## Estado comprobado
