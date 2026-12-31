@@ -243,15 +243,36 @@ async function beginElectronicSetup(user: any, mode: "test" | "live", requestKey
     session = await stripe().checkout.sessions.create({
       mode: "setup", allowed_payment_method_types: ["card"], currency: "mxn", customer: customer.customer_id,
       setup_intent_data: { metadata }, metadata,
-      success_url: `${appOrigin}/portal?electronic_setup=success&setup_session_id={CHECKOUT_SESSION_ID}#profile`,
-      cancel_url: `${appOrigin}/portal?electronic_setup=cancelled#profile`, locale: "es-419",
-    } as any, { idempotencyKey: `yavoi-setup-${setup.id}-checkout-v2` });
+      success_url: `${appOrigin}/stripe-return?app=passenger&electronic_setup=success&setup_session_id={CHECKOUT_SESSION_ID}`,
+      cancel_url: `${appOrigin}/stripe-return?app=passenger&electronic_setup=cancelled`, locale: "es-419",
+    } as any, { idempotencyKey: `yavoi-setup-${setup.id}-checkout-v3` });
   } catch (error) {
     throw providerError(error, "No se pudo abrir el alta segura de pago electrónico.");
   }
   if (Boolean(session.livemode) !== (mode === "live") || !/^https:\/\//.test(session.url ?? "") || !/^cs_(test|live)_[A-Za-z0-9]+$/.test(session.id ?? "")) throw new PublicError("El alta de pago electrónico devolvió una sesión inválida.", 502);
   await service("setup_saved", { user_id: user.id, setup_id: setup.id, session_id: session.id, url: session.url, expires_at: new Date(Number(session.expires_at) * 1000).toISOString() });
   return { url: session.url };
+}
+
+async function completeElectronicSetup(user: any, mode: "test" | "live", sessionId: string) {
+  if (!/^cs_(test|live)_[A-Za-z0-9]+$/.test(sessionId)) throw new PublicError("Enlace de alta inválido.", 400);
+  const wallet = await service("wallet_get", { user_id: user.id });
+  if (!wallet.customer_id) throw new PublicError("Esta alta no pertenece a tu cuenta.", 403);
+  let session: any;
+  try { session = await stripe().checkout.sessions.retrieve(sessionId, { expand: ["setup_intent"] }); }
+  catch (error) { throw providerError(error, "No se pudo confirmar el alta. Vuelve a consultar desde tu perfil."); }
+  const customerId = typeof session.customer === "string" ? session.customer : session.customer?.id;
+  if (session.mode !== "setup" || Boolean(session.livemode) !== (mode === "live") || customerId !== wallet.customer_id ||
+      session.metadata?.platform !== YAVOI_STRIPE_PLATFORM || session.metadata?.product !== YAVOI_STRIPE_PRODUCT ||
+      session.metadata?.yavoi_user_id !== user.id) throw new PublicError("Esta alta no pertenece a tu cuenta.", 403);
+  const intent = session.setup_intent;
+  if (session.status !== "complete" || !intent || typeof intent !== "object" || intent.status !== "succeeded") {
+    return { completed: false, ...publicWallet(wallet) };
+  }
+  const intentCustomer = typeof intent.customer === "string" ? intent.customer : intent.customer?.id;
+  if (intentCustomer !== wallet.customer_id || Boolean(intent.livemode) !== (mode === "live")) throw new PublicError("El alta no corresponde a tu cuenta.", 403);
+  const synced = await syncElectronicWallet(user, mode);
+  return { completed: true, ...publicWallet(synced) };
 }
 
 function canonicalFromSession(session: any, accountId: string) {
@@ -636,6 +657,18 @@ async function action(req: Request) {
     return { ...profile, ...publicWallet(wallet), stripeConfigured: configured && environmentMatches, mode: environmentMatches ? mode : null, publishableKey: environmentMatches ? env("YAVOI_STRIPE_PUBLISHABLE_KEY") : null };
   }
   if (!configured || !environmentMatches || !mode) throw new PublicError("Stripe no corresponde al ambiente habilitado de Yavoi!.", 503);
+  if (actionName === "complete_payment_method_setup") {
+    return completeElectronicSetup(user, mode, String(body.sessionId ?? ""));
+  }
+  if (actionName === "refresh_connected_account") {
+    const account = await service("account_get", { user_id: user.id });
+    if (!account?.stripe_account_id) throw new PublicError("Aún no tienes una cuenta Stripe vinculada.", 409);
+    const refreshed = await refreshRecipient(account.stripe_account_id);
+    await service("account_update", { stripe_account_id: refreshed.id, livemode: mode === "live", ...accountFlags(refreshed) });
+    const result = await userClient.rpc("yavoi_stripe", { command: "profile", payload: {} });
+    if (result.error) throw new PublicError("No se pudo actualizar el estado de tu cuenta.", 503);
+    return result.data;
+  }
   if (actionName === "sync_payment_methods") {
     const wallet = await syncElectronicWallet(user, mode);
     return publicWallet(wallet);

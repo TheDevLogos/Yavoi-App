@@ -224,8 +224,8 @@
     },
     {
       "file": "assets/operations-v5-entry.js",
-      "sha": "7a6bd4c4e2bc7a1bc791d65a205cf872a4b7d558",
-      "size": 72
+      "sha": "40eb8da351b4e861e170b957e174e3a831c1e04f",
+      "size": 130
     },
     {
       "file": "assets/operations-v5-report.js",
@@ -241,6 +241,11 @@
       "file": "assets/portal-Cfsj2kSx.js",
       "sha": "7d23dd7bfb776152986ecd3a03551ad5cb5ce22a",
       "size": 888209
+    },
+    {
+      "file": "assets/portal-stripe-return-v1.js",
+      "sha": "2e579ca01e0537fe25e4179bcac53b6e7c03a99c",
+      "size": 888222
     },
     {
       "file": "assets/preload-helper-Czpn1I53.js",
@@ -301,6 +306,21 @@
       "file": "assets/services/plus.webp",
       "sha": "e0605ab148ee0aef49f58ce30268a869a0d1c1ca",
       "size": 30290
+    },
+    {
+      "file": "assets/stripe-return-client.js",
+      "sha": "e9cf3c9dbff5dd5ce0a670028f01ce96ab74def9",
+      "size": 2492
+    },
+    {
+      "file": "assets/stripe-return-page.js",
+      "sha": "99b7c7d54dae6a71fff012d23b93d805dfd6fdb0",
+      "size": 962
+    },
+    {
+      "file": "assets/stripe-return-routing.mjs",
+      "sha": "ac294985340694b4c3add45a73fc63049ed07838",
+      "size": 1529
     },
     {
       "file": "assets/stripeConnect-Z5Sms2q9.js",
@@ -443,8 +463,13 @@
       "size": 929
     },
     {
+      "file": "stripe-return.html",
+      "sha": "6394f0d9031ed47dd078054471a2322a32df4d32",
+      "size": 804
+    },
+    {
       "file": "sw.js",
-      "sha": "04569acda144b80d242f188a70a4a8d633898379",
+      "sha": "6043dcbf9b6bbdfe0372cfc4c54f12ff35317a52",
       "size": 3538
     },
     {
@@ -458,6 +483,16 @@
       "size": 1503
     }
   ],
-  "production_deployment": "dpl_pkDMzA54FB75xBTxQan1R1PAGoQQ",
-  "preview_deployment": "dpl_5t3AmZxuEsB5vkvQjnZDTDt3SeXY"
+  "production_deployment": "dpl_GUHWKBeoZMZKuiExdxHBwNRPXN9t",
+  "preview_deployment": "dpl_C5urFBTQJdGd5FpVz1MyWcxQi5NM",
+  "previous_production": "dpl_pkDMzA54FB75xBTxQan1R1PAGoQQ",
+  "stripe_return_changed_files": [
+    "assets/operations-v5-entry.js",
+    "assets/portal-stripe-return-v1.js",
+    "assets/stripe-return-client.js",
+    "assets/stripe-return-page.js",
+    "assets/stripe-return-routing.mjs",
+    "stripe-return.html",
+    "sw.js"
+  ]
 }
