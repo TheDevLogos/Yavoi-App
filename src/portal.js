@@ -4716,7 +4716,21 @@ function help() {
       }),
   );
 }
+const capacityLabels = {free:"Libre", available_for_reservation:"Disponible para reserva", occupied:"Ocupado · 1 reserva", offline:"Desconectado o sin señal reciente", outside_shift:"Fuera de horario", not_authorized:"Permiso pendiente"};
+function extraordinaryAvailabilityButton(driverId = "") {
+  return `<button class="btn secondary" data-extraordinary-availability="${e(driverId)}">${driverId ? "Habilitar fuera de horario" : "Habilitar conductores fuera de horario"}</button>`;
+}
+function bindExtraordinaryAvailability() {
+  $$("[data-extraordinary-availability]").forEach(button => button.onclick = () => {
+    openModal("Conexión extraordinaria", `<form id="extraordinary-availability"><p>Habilita temporalmente a ${button.dataset.extraordinaryAvailability ? "este conductor autorizado" : "todos los conductores autorizados"}, aunque su horario no esté activo. Se les enviará un aviso para conectarse. Conservarán el límite de una reserva.</p><label>Duración<select name="minutes"><option value="30">30 minutos</option><option value="60" selected>1 hora</option><option value="120">2 horas</option></select></label><label>Motivo<textarea name="note" minlength="5" maxlength="500" required>Refuerzo de servicio por alta demanda</textarea></label><button class="btn" type="submit">Habilitar y avisar</button></form>`);
+    bindForm("#extraordinary-availability", async values => {
+      const result = await rpc("operations_availability", {driver_id:button.dataset.extraordinaryAvailability || null,minutes:Number(values.minutes),note:values.note});
+      closeModal(); await refreshPage(); notify(`${result.enabled_drivers} conductores habilitados temporalmente. Deben tener conexión reciente para aparecer disponibles.`);
+    });
+  });
+}
 function operationsUnitStatus(unit) {
+  if (unit.capacity) return [capacityLabels[unit.capacity.status] || "Estado pendiente", unit.capacity.available ? "" : "pending"];
   if (!unit.online) return ["Desconectado", "cancelled"];
   if (!unit.presence_fresh) return ["Señal vencida", "pending"];
   if (unit.trip_id) return [statuses[unit.trip_status] || unit.trip_status, ""];
@@ -4731,7 +4745,7 @@ function operationsCards(units = []) {
     : '<div class="empty"><p>Aún no hay unidades registradas.</p></div>';
 }
 function operationsListSignature(units = []) {
-  return JSON.stringify(units.map((unit) => [unit.driver_id, unit.full_name, unit.avatar_path, unit.vehicle, unit.vehicle_make, unit.vehicle_model, unit.vehicle_year, unit.vehicle_color, unit.plate, unit.category, unit.online, unit.presence_fresh, unit.trip_id, unit.trip_status, unit.passenger_name, unit.origin, unit.destination, unit.total_cents, unit.fare_cents]));
+  return JSON.stringify(units.map((unit) => [unit.driver_id, unit.full_name, unit.avatar_path, unit.vehicle, unit.vehicle_make, unit.vehicle_model, unit.vehicle_year, unit.vehicle_color, unit.plate, unit.category, unit.online, unit.presence_fresh, unit.trip_id, unit.trip_status, unit.passenger_name, unit.origin, unit.destination, unit.total_cents, unit.fare_cents, unit.capacity]));
 }
 function updateOperationsList(units = []) {
   const list = $("#operations-unit-list");
@@ -4845,7 +4859,7 @@ async function refreshOperationsMap() {
   const values = {
     "#ops-registered": units.length,
     "#ops-live": live.length,
-    "#ops-available": live.length - traveling.length,
+    "#ops-available": units.filter(unit => unit.capacity?.available).length,
     "#ops-traveling": traveling.length,
   };
   Object.entries(values).forEach(([selector, value]) => {
@@ -4860,13 +4874,14 @@ async function operationsMapView() {
   await Promise.all(units.map((unit) => loadAvatar(unit.avatar_path)));
   const live = units.filter((unit) => unit.online && unit.presence_fresh);
   const traveling = live.filter((unit) => unit.trip_id);
-  const available = live.filter((unit) => !unit.trip_id);
+  const available = units.filter(unit => unit.capacity?.available);
   shell(
-    `<div class="grid4 stats"><div class="stat"><small>Unidades registradas</small><strong id="ops-registered">${units.length}</strong><p>Flotilla total</p></div><div class="stat"><small>Con señal activa</small><strong id="ops-live">${live.length}</strong><p>Actualización menor a 90 segundos</p></div><div class="stat"><small>Disponibles</small><strong id="ops-available">${available.length}</strong><p>Listas para asignación</p></div><div class="stat"><small>En servicio</small><strong id="ops-traveling">${traveling.length}</strong><p>Recorridos visibles en el mapa</p></div></div><div class="operations-map-layout section-gap">${mapFrame("operations-map", "La señal GPS actualiza autos y recorridos sin mover el mapa. Tu zoom y posición se conservan.")}<section class="panel fleet-list"><div class="row between"><h2>Estado de la flotilla</h2>${button("Actualizar", "refresh", "secondary", "refresh-cw")}</div><div id="operations-unit-list">${operationsCards(units)}</div></section></div>`,
+    `<div class="grid4 stats"><div class="stat"><small>Unidades registradas</small><strong id="ops-registered">${units.length}</strong><p>Flotilla total</p></div><div class="stat"><small>Con señal activa</small><strong id="ops-live">${live.length}</strong><p>Actualización menor a 90 segundos</p></div><div class="stat"><small>Disponibles</small><strong id="ops-available">${available.length}</strong><p>Libres + sin reserva en servicio</p></div><div class="stat"><small>En servicio</small><strong id="ops-traveling">${traveling.length}</strong><p>Recorridos visibles en el mapa</p></div></div><div class="operations-map-layout section-gap">${mapFrame("operations-map", "La señal GPS actualiza autos y recorridos sin mover el mapa. Tu zoom y posición se conservan.")}<section class="panel fleet-list"><div class="row between"><h2>Estado de la flotilla</h2>${extraordinaryAvailabilityButton()}${button("Actualizar", "refresh", "secondary", "refresh-cw")}</div><div id="operations-unit-list">${operationsCards(units)}</div></section></div>`,
     "Mapa de operación en vivo",
     "Disponibilidad, ubicación, viaje activo y recorrido GPS de toda la flotilla.",
   );
   S.opsListSignature = operationsListSignature(units);
+  bindExtraordinaryAvailability();
   await startOperationsMap();
 }
 function adminHome() {
@@ -4889,7 +4904,7 @@ function driverReadinessMarkup(d) {
     ["Stripe listo para pagos electrónicos", r.stripe_ready],
     ["Turno asignado", Boolean(r.shift)],
   ];
-  return `<section class="panel section-gap driver-readiness"><h3>Estado real de autorización</h3><div class="audit-list">${items.map(([label, ready]) => `<div class="row between wrap"><span>${e(label)}</span><span class="badge ${ready ? "" : "pending"}">${ready ? "Listo" : "Pendiente"}</span></div>`).join("")}</div><p class="hint"><strong>${e(permission.label || "Permiso pendiente")}</strong><br>${e(permission.message || "Consulta los requisitos del expediente.")}</p>${missing.length ? `<p>Falta revisar:</p><ul>${missing.map(item => `<li>${e(item)}</li>`).join("")}</ul>` : ""}${!r.fiscal_verified ? '<p class="hint">La revisión fiscal sigue pendiente. Se muestra por separado del permiso para trabajar en efectivo; Stripe debe habilitar los pagos electrónicos.</p>' : ""}<div class="row wrap">${r.account_active ? `<button class="btn danger" data-operating-permit="${e(d.id)}" data-enable="false">Suspender permiso</button>` : `<button class="btn" data-operating-permit="${e(d.id)}" data-enable="true" ${r.can_authorize ? "" : "disabled"}>Autorizar permiso para conducir</button>`}<button class="btn secondary" data-fiscal-review="${e(d.id)}">Revisar datos fiscales</button></div></section>`;
+  return `<section class="panel section-gap driver-readiness"><h3>Estado real de autorización</h3><p><strong>${e(capacityLabels[r.capacity?.status] || "Estado por actualizar")}</strong> · ${Number(r.capacity?.assigned || 0)} viajes asignados · ${Number(r.capacity?.reserved || 0)} reserva(s)</p>${r.capacity?.extraordinary_until ? `<p class="hint">Conexión extraordinaria hasta ${date(r.capacity.extraordinary_until)}</p>` : ""}${r.account_active && permission.allowed ? extraordinaryAvailabilityButton(d.id) : ""}<div class="audit-list">${items.map(([label, ready]) => `<div class="row between wrap"><span>${e(label)}</span><span class="badge ${ready ? "" : "pending"}">${ready ? "Listo" : "Pendiente"}</span></div>`).join("")}</div><p class="hint"><strong>${e(permission.label || "Permiso pendiente")}</strong><br>${e(permission.message || "Consulta los requisitos del expediente.")}</p>${missing.length ? `<p>Falta revisar:</p><ul>${missing.map(item => `<li>${e(item)}</li>`).join("")}</ul>` : ""}${!r.fiscal_verified ? '<p class="hint">La revisión fiscal sigue pendiente. Se muestra por separado del permiso para trabajar en efectivo; Stripe debe habilitar los pagos electrónicos.</p>' : ""}<div class="row wrap">${r.account_active ? `<button class="btn danger" data-operating-permit="${e(d.id)}" data-enable="false">Suspender permiso</button>` : `<button class="btn" data-operating-permit="${e(d.id)}" data-enable="true" ${r.can_authorize ? "" : "disabled"}>Autorizar permiso para conducir</button>`}<button class="btn secondary" data-fiscal-review="${e(d.id)}">Revisar datos fiscales</button></div></section>`;
 }
 
 function fleet() {
@@ -4922,10 +4937,11 @@ function fleet() {
     `<article class="reward-operation-card"><div class="reward-icon">${I(redemption.icon || "gift")}</div><div><strong>${e(redemption.name)}</strong><small>${e(redemption.driver_name)} · ${e(redemption.code)} · ${redemption.points_spent} puntos</small><p>${e(redemption.description || "Beneficio solicitado por el conductor.")}</p></div><span class="badge pending">Por entregar</span><div class="row wrap"><button class="btn" data-reward-review="${e(redemption.id)}" data-result="fulfilled">Marcar entregada</button><button class="btn secondary" data-reward-review="${e(redemption.id)}" data-result="cancelled">Cancelar y devolver puntos</button></div></article>`,
   ).join("");
   shell(
-    `<section class="panel"><div class="row between"><div><h2>Expedientes de conductores</h2><p>El conductor entrega fotografía, identificación oficial, licencia, tarjeta de circulación y póliza. Operaciones captura desde esos documentos los datos oficiales de transporte y autoriza la unidad.</p></div></div><div class="document-templates operations-letter-templates"><div>${I("file-down")}<span><strong>Plantillas vigentes para conductores</strong><small>Consulta o descarga exactamente los documentos que debe firmar cada conductor.</small></span></div><a class="btn secondary" href="/documents/carta-compromiso-politicas-yavoi.pdf" target="_blank" rel="noopener noreferrer">Carta de políticas ${I("external-link")}</a><a class="btn secondary" href="/documents/carta-aceptacion-vialidad-chihuahua.pdf" target="_blank" rel="noopener noreferrer">Carta de obligaciones viales ${I("external-link")}</a><a class="link" href="https://www.congresochihuahua2.gob.mx/biblioteca/leyes/archivosLeyes/117.pdf" target="_blank" rel="noopener noreferrer">Ley oficial ${I("external-link")}</a></div>${S.data.drivers.length ? cards : '<div class="empty"><p>Los conductores aparecerán al crear su cuenta y completar el perfil.</p></div>'}</section><section class="panel section-gap"><div class="row between wrap"><div><h2>Canjes para conductores</h2><p>Entrega beneficios físicos y registra el resultado. Una cancelación devuelve los puntos automáticamente.</p></div><span class="badge ${pendingRewards ? "pending" : "neutral"}">${(rewardOperations.pending || []).length} pendientes</span></div><div class="reward-operations">${pendingRewards || "<div class=\"empty\"><p>No hay recompensas pendientes de entrega.</p></div>"}</div></section><section class="panel section-gap"><h2>Control de edición de perfiles</h2><p>Los perfiles completos permanecen protegidos. Una autorización abre una ventana de 24 horas y queda registrada en auditoría.</p><div class="managed-profiles">${managedProfiles || '<div class="empty"><p>No hay perfiles para administrar.</p></div>'}</div></section>`,
+    `<section class="panel"><div class="row between"><div><h2>Expedientes de conductores</h2>${extraordinaryAvailabilityButton()}<p>El conductor entrega fotografía, identificación oficial, licencia, tarjeta de circulación y póliza. Operaciones captura desde esos documentos los datos oficiales de transporte y autoriza la unidad.</p></div></div><div class="document-templates operations-letter-templates"><div>${I("file-down")}<span><strong>Plantillas vigentes para conductores</strong><small>Consulta o descarga exactamente los documentos que debe firmar cada conductor.</small></span></div><a class="btn secondary" href="/documents/carta-compromiso-politicas-yavoi.pdf" target="_blank" rel="noopener noreferrer">Carta de políticas ${I("external-link")}</a><a class="btn secondary" href="/documents/carta-aceptacion-vialidad-chihuahua.pdf" target="_blank" rel="noopener noreferrer">Carta de obligaciones viales ${I("external-link")}</a><a class="link" href="https://www.congresochihuahua2.gob.mx/biblioteca/leyes/archivosLeyes/117.pdf" target="_blank" rel="noopener noreferrer">Ley oficial ${I("external-link")}</a></div>${S.data.drivers.length ? cards : '<div class="empty"><p>Los conductores aparecerán al crear su cuenta y completar el perfil.</p></div>'}</section><section class="panel section-gap"><div class="row between wrap"><div><h2>Canjes para conductores</h2><p>Entrega beneficios físicos y registra el resultado. Una cancelación devuelve los puntos automáticamente.</p></div><span class="badge ${pendingRewards ? "pending" : "neutral"}">${(rewardOperations.pending || []).length} pendientes</span></div><div class="reward-operations">${pendingRewards || "<div class=\"empty\"><p>No hay recompensas pendientes de entrega.</p></div>"}</div></section><section class="panel section-gap"><h2>Control de edición de perfiles</h2><p>Los perfiles completos permanecen protegidos. Una autorización abre una ventana de 24 horas y queda registrada en auditoría.</p><div class="managed-profiles">${managedProfiles || '<div class="empty"><p>No hay perfiles para administrar.</p></div>'}</div></section>`,
     "Conductores y flotilla",
     "Revisa identidad, documentación y capacidades antes de autorizar una unidad.",
   );
+  bindExtraordinaryAvailability();
   $$("[data-operating-permit]").forEach(button => button.onclick = () => {
     const enable = button.dataset.enable === "true";
     openModal(enable ? "Autorizar permiso" : "Suspender permiso", `<form id="operating-permit-form"><p>El cambio del permiso se registra por separado de la aprobación del expediente.</p><label>Motivo<textarea name="note" required minlength="5" maxlength="500"></textarea></label><button class="btn" type="submit">Confirmar cambio</button></form>`);
