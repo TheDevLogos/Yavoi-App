@@ -1,5 +1,7 @@
 # Yavoi! — tarifa gradual, estadísticas y publicación de Operaciones
 
+> La escala vigente llega a 1.25×. Consulta [escala actual y corrección de alta de tarjetas](surge25-stripe-card-fix.md).
+
 30 de diciembre de 2026, hora de Chihuahua.
 
 ## Estado de producción
